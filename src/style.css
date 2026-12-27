@@ -1,0 +1,764 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color: #fff;
+  font:
+    600 16px/1.5 'Segoe UI',
+    Arial,
+    sans-serif;
+  background: #063747;
+  --navy: #082b40;
+  --gold: #ffcf36;
+  --mint: #71ebdb;
+}
+body {
+  margin: 0;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  font-weight: 800;
+  color: inherit;
+  background: var(--navy);
+  border: 1px solid #ffffff45;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 #021c2dbb;
+  transition: filter 0.12s;
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+button:disabled {
+  color: #c2d0d6;
+  cursor: default;
+  background: #103346d9;
+}
+button.gold,
+button.selected,
+button.near {
+  background: var(--gold);
+  border-color: #ffeb97;
+  color: #392301;
+  box-shadow: 0 4px 0 #b6620b;
+}
+button.aqua {
+  background: var(--mint);
+  color: #003a46;
+  box-shadow: 0 4px 0 #058681;
+}
+#home,
+#overlay,
+#game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+#home {
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #031c36e8 0%, #092642a3 29%, transparent 68%),
+    url('../art/concepts/island-01/island-intro.png') center center/cover;
+}
+#brand {
+  padding: 4vmin 0 5vmin max(7vw, env(safe-area-inset-left));
+  text-shadow: 0 2px 5px #03213099;
+}
+.eyebrow {
+  color: #95fff3;
+  letter-spacing: 0.21em;
+  font-size: clamp(11px, 1.45vmax, 16px);
+  font-weight: 800;
+}
+h1 {
+  font:
+    1000 clamp(60px, min(11.6vw, 18vh), 174px)/0.85 Impact,
+    'Arial Black',
+    sans-serif;
+  letter-spacing: -0.035em;
+  color: #fffdf3;
+  transform: skew(-9deg) rotate(-4deg);
+  text-shadow:
+    0 0.05em 0 #1b4f6b,
+    0.025em 0.09em 0 #082532,
+    0 10px 40px #06172566;
+  margin: 0.17em 0 0.32em;
+}
+h1 span {
+  display: block;
+  color: var(--gold);
+  text-shadow:
+    0 0.05em 0 #df6518,
+    0.025em 0.095em 0 #082532;
+}
+#brand p {
+  font-size: clamp(14px, 1.6vw, 21px);
+  font-weight: 700;
+  margin: 0 0 1.65em;
+}
+#brand button {
+  display: block;
+  width: min(260px, 75vw);
+  font-size: 18px;
+}
+#brand .play {
+  min-height: 60px;
+  font-size: 21px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.play span {
+  margin-left: 12px;
+  font-size: 15px;
+}
+#brand .ghost {
+  margin-top: 14px;
+  background: #072439b8;
+}
+#error {
+  max-width: min(380px, 80vw);
+  color: #ffdd87;
+  margin-top: 14px !important;
+  background: #082b40;
+  padding: 10px;
+}
+#overlay {
+  background: #00192899;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  padding: 14px;
+  z-index: 10;
+}
+.card {
+  width: min(420px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  background: #082b40;
+  border: 1px solid #98ecf344;
+  box-shadow: 0 18px 80px #00152355;
+  border-radius: 22px;
+  padding: clamp(18px, 4vw, 32px);
+  text-align: center;
+}
+.card .eyebrow {
+  font-size: 11px;
+}
+.card h2 {
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+.card button {
+  width: 100%;
+  margin-top: 12px;
+}
+#instructions {
+  text-align: left;
+  font-size: 14px;
+  color: #d3e9ef;
+}
+#instructions b {
+  color: var(--gold);
+}
+table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 8px 3px;
+  border-bottom: 1px solid #ffffff25;
+}
+th {
+  font-size: 13px;
+  color: var(--mint);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+#game {
+  --rail: clamp(100px, 10vw, 155px);
+  --top: max(72px, calc(env(safe-area-inset-top) + 62px));
+  --bottom: max(89px, calc(env(safe-area-inset-bottom) + 78px));
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#bounds {
+  position: absolute;
+  inset: var(--top) calc(var(--rail) + env(safe-area-inset-right)) var(--bottom)
+    calc(var(--rail) + env(safe-area-inset-left));
+  pointer-events: none;
+}
+header {
+  position: absolute;
+  top: max(9px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#pause {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  font-size: 17px;
+}
+#scores,
+.score,
+#powers,
+#powers button,
+#actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#scores {
+  background: #052437ed;
+  border: 1px solid #d3feff59;
+  gap: 6px;
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow: 0 4px 15px #03192945;
+}
+.score {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--team) 46%, #0b2642), #0c384e);
+  border-left: 3px solid var(--team);
+  height: 36px;
+  min-width: 110px;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 11px;
+}
+.score i {
+  font: 1000 18px Arial;
+  filter: brightness(1.27);
+}
+.score.owner {
+  box-shadow: inset 0 0 0 2px white;
+}
+.score b {
+  margin-left: auto;
+  font-size: 17px;
+}
+.score span {
+  font-size: 14px;
+}
+#timer {
+  font:
+    bold 25px/1 'Segoe UI',
+    sans-serif;
+  color: #fff3c3;
+  font-variant-numeric: tabular-nums;
+  margin: 0 14px;
+}
+#timer.urgent {
+  color: #ff906a;
+}
+#movement,
+#actions {
+  position: absolute;
+  bottom: calc(var(--bottom) + 14px);
+  width: var(--rail);
+  text-align: center;
+}
+#movement {
+  left: env(safe-area-inset-left);
+}
+#actions {
+  right: env(safe-area-inset-right);
+}
+#actions > div {
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+}
+#actions button {
+  min-height: 49px;
+  width: 92%;
+  gap: 6px;
+  font-size: 15px;
+}
+kbd {
+  font:
+    700 12px 'Segoe UI',
+    sans-serif;
+  border-radius: 5px;
+  border: 1px solid #99b8c5;
+  border-bottom-width: 2px;
+  background: #14394d;
+  color: white;
+  padding: 3px 6px;
+}
+.keyboard {
+  line-height: 1.8;
+  color: white;
+  text-shadow: 0 1px 3px #041525;
+  font-size: 13px;
+}
+.keyboard kbd {
+  display: inline-block;
+  min-width: 25px;
+  margin: 2px;
+}
+#stick {
+  width: clamp(74px, 10vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #062f477a;
+  box-shadow:
+    inset 0 0 0 2px #fff9,
+    0 4px 9px #001e2b40;
+  display: none;
+  place-items: center;
+  margin: auto;
+}
+#stick i {
+  display: block;
+  border: 2px solid #adffff;
+  background: var(--mint);
+  box-shadow: 0 3px 0 #0b6478;
+  border-radius: 50%;
+  width: 50%;
+  aspect-ratio: 1;
+  position: relative;
+  left: var(--dx, 0);
+  top: var(--dz, 0);
+}
+#powers {
+  position: absolute;
+  bottom: max(13px, env(safe-area-inset-bottom));
+  width: 100%;
+  gap: 7px;
+  pointer-events: none;
+}
+#powers button {
+  border-top: 3px solid var(--power);
+  background: linear-gradient(#0c364ded, #071f35f7);
+  color: var(--power);
+  min-width: 80px;
+  height: 53px;
+  font-size: 18px;
+  gap: 5px;
+  pointer-events: auto;
+}
+#powers button.selected {
+  background: var(--power);
+  color: #082b40;
+  box-shadow:
+    0 4px 0 #0a3448,
+    0 0 15px color-mix(in srgb, var(--power) 60%, transparent);
+}
+#powers button:disabled {
+  color: color-mix(in srgb, var(--power) 66%, #506488);
+}
+#powers button small {
+  display: grid;
+  place-content: center;
+  padding: 1px 4px;
+  background: #00172e55;
+  border-radius: 6px;
+  color: white;
+  min-width: 16px;
+}
+#powers small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+#status {
+  position: absolute;
+  top: calc(var(--top) - 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  background: #082333ea;
+  padding: 5px 15px;
+  border-radius: 16px;
+  color: #fff6c8;
+  white-space: nowrap;
+  pointer-events: none;
+}
+body[data-phase='countdown'] #status {
+  top: 46%;
+  font-size: 54px;
+  line-height: 1.35;
+  width: 78px;
+  text-align: center;
+  border-radius: 50%;
+}
+.food,
+.marker {
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.food {
+  transform: translate(-50%, -100%);
+  display: grid;
+  justify-items: center;
+  padding-bottom: clamp(14px, 2vw, 31px);
+}
+.food span,
+.marker span {
+  background: #072940;
+  border-radius: 9px;
+  color: var(--power);
+  font-size: clamp(10px, 1vw, 13px);
+  border: 1px solid var(--power);
+  padding: 0 5px;
+}
+.food:after {
+  content: '';
+  position: absolute;
+  width: 140%;
+  aspect-ratio: 1;
+  bottom: -9px;
+  border-radius: 50%;
+  background: conic-gradient(#fff var(--fill), transparent 0);
+  mask: radial-gradient(transparent 56%, black 57%);
+}
+.marker {
+  width: 44px;
+  height: 54px;
+  margin-left: -22px;
+  margin-top: -14px;
+  box-shadow: none;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+}
+.marker:active:not(:disabled) {
+  transform: none;
+}
+.marker[data-target] {
+  pointer-events: auto;
+}
+.marker span {
+  transform: translate(var(--label-x, 0), var(--label-y, 0));
+  padding: 0 4px;
+  font-size: 12px;
+  background: #0b2642;
+  color: color-mix(in srgb, var(--team) 69%, white);
+  border: 1px solid white;
+  position: relative;
+  bottom: 12px;
+  line-height: 16px;
+}
+.marker:not([data-target]) span {
+  color: #fff;
+  background: color-mix(in srgb, var(--team) 64%, #05203e);
+  font-size: 10px;
+}
+.marker.targeted span {
+  color: #fff;
+  background: #8e3512;
+}
+.marker.owner span {
+  border: 2px solid #ffd23a;
+}
+@media (pointer: coarse), (max-width: 930px) {
+  #game {
+    --rail: clamp(85px, 13vw, 135px);
+    --top: calc(55px + env(safe-area-inset-top));
+    --bottom: calc(65px + env(safe-area-inset-bottom));
+  }
+  #stick {
+    display: grid;
+  }
+  .keyboard,
+  kbd,
+  .score span {
+    display: none;
+  }
+  header {
+    top: max(3px, env(safe-area-inset-top));
+  }
+  #scores {
+    padding: 4px;
+    border-radius: 14px;
+    gap: 4px;
+  }
+  .score {
+    min-width: 49px;
+    height: 32px;
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .score i,
+  .score b {
+    font-size: 14px;
+  }
+  #timer {
+    font-size: 20px;
+    margin: 0 6px;
+  }
+  #pause {
+    right: max(4px, env(safe-area-inset-right));
+  }
+  #actions button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  #actions > div {
+    gap: 8px;
+  }
+  #powers {
+    gap: 5px;
+    bottom: max(9px, env(safe-area-inset-bottom));
+  }
+  #powers button {
+    min-width: 53px;
+    height: 44px;
+    padding: 0 5px;
+    font-size: 15px;
+  }
+  #status {
+    top: calc(var(--top) - 5px);
+    font-size: 11px;
+    padding: 3px 9px;
+  }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  #brand p {
+    margin: 0 0 8px;
+  }
+  #brand .play {
+    min-height: 46px;
+    font-size: 17px;
+  }
+  #brand button {
+    max-width: 196px;
+  }
+  #brand .ghost {
+    font-size: 14px;
+    margin-top: 9px;
+  }
+  #actions {
+    bottom: calc(var(--bottom) + 2px);
+  }
+}
+@media (orientation: portrait) and (max-width: 930px) {
+  #home {
+    background:
+      linear-gradient(0deg, #011631ed 0%, #092642a3 35%, transparent 65%),
+      url('../art/concepts/island-01/island-intro.png') 32% 50% / cover;
+    align-items: flex-end;
+  }
+  #brand {
+    padding: 0 0 9vh;
+    text-align: center;
+    width: 100%;
+  }
+  #brand button {
+    margin: auto;
+  }
+  h1 {
+    font-size: clamp(72px, 19vw, 120px);
+  }
+  #game {
+    --rail: 0px;
+    --bottom: calc(35vh + env(safe-area-inset-bottom));
+  }
+  #movement,
+  #actions {
+    bottom: max(32px, env(safe-area-inset-bottom));
+    width: 50%;
+  }
+  #stick {
+    width: min(26vw, 135px);
+  }
+  #actions > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 0;
+    margin-right: 6px;
+  }
+  #actions button {
+    min-height: 49px;
+  }
+  #powers {
+    bottom: calc(var(--bottom) - 55px);
+  }
+  #scores {
+    margin-right: 43px;
+  }
+  #bounds {
+    top: 16vh;
+  }
+  #status {
+    top: 9vh;
+  }
+}
+@media (max-width: 390px) {
+  .score {
+    min-width: 43px;
+    padding: 0 4px;
+  }
+  .score b,
+  .score i {
+    font-size: 12px;
+  }
+  #timer {
+    margin: 0 3px;
+    font-size: 17px;
+  }
+  #scores {
+    gap: 3px;
+  }
+  #actions button {
+    font-size: 12px;
+  }
+}
+.credits {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #c2f6ff;
+}
+#preferences {
+  text-align: left;
+}
+#preferences label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid #ffffff21;
+  cursor: pointer;
+}
+#preferences input {
+  width: 23px;
+  height: 23px;
+  accent-color: var(--mint);
+}
+#preferences small {
+  display: block;
+  color: #abd2df;
+}
+progress {
+  accent-color: var(--mint);
+}
+#arrive {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 5vmin;
+  background: linear-gradient(transparent 59%, #041629bd);
+  text-shadow: 0 2px 6px #042536;
+}
+#arrive h2 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 76px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+#skip {
+  padding: 0 17px;
+}
+body:is(
+    [data-phase='intro'],
+    [data-phase='loading'],
+    [data-phase='finished'],
+    [data-phase='fallback']
+  )
+  #game
+  > :not(canvas, #arrive) {
+  visibility: hidden;
+}
+body[data-phase='finished'] #overlay {
+  background: linear-gradient(0deg, #021c39a6, transparent 80%);
+  backdrop-filter: none;
+  align-items: end;
+}
+body[data-phase='finished'] .card {
+  width: min(510px, 100%);
+  padding: 12px 20px 16px;
+  background: #05283df5;
+}
+body[data-phase='finished'] .card h2 {
+  margin: 6px 0 8px;
+  font-size: 24px;
+  color: var(--gold);
+}
+body[data-phase='finished'] .card button {
+  width: 47%;
+  margin-inline: 1%;
+}
+#results td,
+#results th {
+  padding: 4px;
+}
+#results p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+.marker.clear-ball span {
+  opacity: 0.25;
+}
+body[data-motion='reduced'] * {
+  transition: none;
+}
+@media (max-height: 520px) {
+  #overlay {
+    padding: 6px;
+  }
+  .card {
+    padding: 10px 18px;
+  }
+  .card h2 {
+    font-size: 23px;
+    margin: 7px;
+  }
+  .card .eyebrow {
+    display: none;
+  }
+  #preferences label {
+    padding: 5px 0;
+  }
+  #brand {
+    padding-block: 0;
+  }
+  #brand .ghost {
+    margin-top: 8px;
+    min-height: 44px;
+  }
+  .credits {
+    margin-top: 7px;
+  }
+  body[data-phase='finished'] #overlay {
+    justify-items: end;
+  }
+  body[data-phase='finished'] .card {
+    width: 51%;
+    font-size: 14px;
+    padding: 8px;
+  }
+}

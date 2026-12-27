@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vite/
+.npm-cache/
+work/git-init-backup/
+work/releases/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+__pycache__/

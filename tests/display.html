@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <title>Cove · visual QA</title>
+    <style>
+      body {
+        margin: 0;
+        background: #082c45;
+        color: white;
+        font: 800 20px Arial;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      div {
+        position: relative;
+      }
+      span {
+        position: absolute;
+        top: 14px;
+        left: 18px;
+        background: #07283d;
+        border-radius: 22px;
+        padding: 5px 16px;
+      }
+      canvas {
+        display: block;
+      }
+      section {
+        display: flex;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <section></section>
+    <script type="module" src="./display.ts"></script>
+  </body>
+</html>
