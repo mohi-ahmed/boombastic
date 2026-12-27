@@ -1,0 +1,43 @@
+{
+  "os": "win32 10.0.26200",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500",
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004680) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "full",
+  "renderWidth": 1366,
+  "renderHeight": 768,
+  "elapsedSeconds": 299.65669999999926,
+  "frames": 17963,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "over16_7ms": 6170,
+  "over33_3ms": 4,
+  "shotInputs": 23,
+  "results": [
+    {
+      "player": "★ Maya",
+      "points": 350,
+      "hits": 9
+    },
+    {
+      "player": "Zara",
+      "points": 290,
+      "hits": 14
+    },
+    {
+      "player": "Bruno",
+      "points": 280,
+      "hits": 5
+    },
+    {
+      "player": "Rafi",
+      "points": 50,
+      "hits": 22
+    }
+  ],
+  "errors": []
+}

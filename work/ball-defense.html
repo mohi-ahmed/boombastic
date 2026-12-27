@@ -1,0 +1,224 @@
+<div id="bb-shot-lab" lang="bn">
+  <style>
+    #bb-shot-lab {
+      --ink:color-mix(in srgb,var(--foreground) 88%,var(--background));
+      --rule:color-mix(in srgb,var(--foreground) 24%,var(--background));
+      --skin:color-mix(in srgb,var(--orange) 43%,var(--background));
+      --hair:color-mix(in srgb,var(--foreground) 84%,var(--background));
+      --ball:var(--red);
+      --field:color-mix(in srgb,var(--green) 10%,var(--background));
+      --line:color-mix(in srgb,var(--green) 46%,var(--foreground));
+      display:grid;gap:12px;
+    }
+    #bb-shot-lab svg.bb-court{width:100%;display:block;overflow:hidden}
+    #bb-shot-lab .athlete{stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:var(--skin)}
+    #bb-shot-lab .kit{fill:var(--shirt)}
+    #bb-shot-lab .shorts{fill:color-mix(in srgb,var(--shirt) 42%,var(--ink))}
+    #bb-shot-lab .light{fill:var(--background)}
+    #bb-shot-lab .shoe{fill:var(--shirt)}
+    #bb-shot-lab .stripe{stroke:var(--background);fill:none;stroke-width:3}
+    #bb-shot-lab .motion{stroke:var(--ball);fill:none;stroke-linecap:round}
+    #bb-shot-lab .result{font-weight:500}
+  </style>
+  <div class="viz-controls" role="group" aria-label="থ্রোর উচ্চতা">
+    <span>৫× থ্রো</span>
+    <button type="button" class="btn" data-height="low" aria-pressed="true">নিচু</button>
+    <button type="button" class="btn" data-height="high" aria-pressed="false">উঁচু</button>
+  </div>
+  <svg class="bb-court" role="img" aria-label="পাশ থেকে দেখা বলের গতিপথ ও খেলোয়াড়ের ভঙ্গি">
+    <defs>
+      <g id="bb-head">
+        <path d="M-12-10 Q-3-21 11-12 Q16-8 14 0 L17 4 Q17 6 13 6 Q11 17 0 15 Q-12 14-13 3Z"/>
+        <path fill="var(--hair)" d="M-11 6 Q-21-2-15-11 L-19-15 L-10-15 Q-3-24 8-19 Q18-21 18-11 Q17-5 1-7 L-5 3Z"/>
+        <path fill="var(--shirt)" d="M-16-10 Q-3-14 14-10 L15-5 Q-4-8-16-3Z"/>
+        <path d="M-6 1 C-14-6-17 6-7 7"/>
+        <path d="M8-1v3 M4-5l7 1 M5 9q4 1 6-1" stroke-width="2.2" fill="none"/>
+      </g>
+      <g id="bb-shoe">
+        <path fill="var(--shirt)" d="M-6-10 L4-10 Q8-5 14-5 Q19-4 17 0 L-7 0Z"/>
+        <path d="M-6-2H16 M4-7l3-2" stroke="var(--background)" stroke-width="1.6"/>
+      </g>
+      <g id="bb-jersey">
+        <path fill="var(--shirt)" d="M-8-1 Q-13 0-14 10 L-13 36 L14 36 Q18 14 10 1 L6-1 Q0 7-8-1Z"/>
+        <path d="M-12 30L14 30" stroke="var(--background)" stroke-width="3"/>
+        <path fill="var(--background)" d="M0 11h8v4H4v3h4v9H0v-4h4v-2H0Z" stroke="none"/>
+      </g>
+      <g id="bb-bootlegs">
+        <path d="M-13-48 L-2-46 L-13-25 L-24-6 L-33-8 L-24-30Z"/>
+        <path d="M4-48 L17-46 L28-29 L30-6 H20 L16-24 L2-32Z"/>
+        <path fill="color-mix(in srgb,var(--shirt) 42%,var(--ink))" d="M-12-57 H12 L23-39 L8-32 L0-41 L-8-33 L-23-39Z"/>
+        <path fill="var(--background)" d="M-28-20l10 5-6 9-9-3Z M19-18l11-1v13h-10Z"/>
+        <use href="#bb-shoe" x="-29"/>
+        <use href="#bb-shoe" x="25"/>
+      </g>
+    </defs>
+    <g id="bb-world">
+      <path id="bb-floor" fill="var(--field)"/>
+      <path id="bb-court-lines" fill="none" stroke="var(--line)" opacity=".5" stroke-width="1.2"/>
+      <ellipse id="bb-center" rx="43" ry="11" fill="none" stroke="var(--line)" opacity=".45"/>
+      <g id="bb-left" transform="translate(68,183)">
+        <ellipse rx="46" ry="6" fill="var(--rule)"/>
+        <g class="athlete" style="--shirt:var(--viz-series-1)">
+          <path d="M3-85L0-75L-26-63L-50-64Q-60-68-54-72Q-52-74-47-73L-27-74Z"/>
+          <use href="#bb-bootlegs"/>
+          <g transform="translate(13 -89) rotate(22)">
+            <use href="#bb-jersey"/>
+            <use href="#bb-head" x="5" y="-12" transform="rotate(-16)"/>
+          </g>
+          <g id="bb-throw-arm">
+            <path d="M10-77Q4-87 15-88L36-89L56-94Q63-99 66-95L62-91Q70-91 67-87L60-85L35-79Z"/>
+            <path class="kit" d="M19-89Q4-92 5-78L22-74L25-88Z"/>
+          </g>
+        </g>
+      </g>
+      <g id="bb-right">
+        <ellipse rx="42" ry="6" fill="var(--rule)"/>
+        <g class="athlete" style="--shirt:var(--viz-series-2)">
+          <g data-pose="jump" transform="scale(-1 1)">
+            <path d="M5-127 L25-145 L31-164 Q28-171 33-173 Q40-177 40-165 L35-141 L12-116Z"/>
+            <path d="M-7-94 L-12-68 L-39-61 L-43-71 L-22-77 L-23-97Z"/>
+            <use href="#bb-shoe" transform="translate(-44 -66) rotate(66)"/>
+            <path d="M-1-99 L26-99 Q34-99 30-87 L14-55 L5-60 L14-85 L-2-82Z"/>
+            <use href="#bb-shoe" transform="translate(7 -53) rotate(21)"/>
+            <path class="shorts" d="M-23-99L-3-106L18-101L14-84L-6-84L-7-78L-25-80Z"/>
+            <g transform="translate(-1 -129) rotate(20)">
+              <use href="#bb-jersey"/>
+              <use href="#bb-head" y="-15" transform="rotate(-12)"/>
+            </g>
+            <path d="M-10-126L-31-116L-43-129Q-45-139-51-135Q-57-130-49-122L-36-105Q-33-102-27-105L-6-115Z"/>
+            <path class="kit" d="M-18-122L-11-110L-2-115Q3-129-10-127Z"/>
+          </g>
+          <g data-pose="prone" transform="scale(-1 1)" display="none">
+            <path d="M-12-16L-44-18L-65-11L-62-3L-37-6L-12-3Z"/>
+            <use href="#bb-shoe" transform="translate(-66 -8) rotate(83)"/>
+            <path class="shorts" d="M-4-24L-29-21L-29-3L-4-2Z"/>
+            <path class="kit" d="M-9-24L20-27Q33-24 34-12L26-2L-9-3Z"/>
+            <path d="M-4-23v19" class="stripe"/>
+            <use href="#bb-head" transform="translate(45 -22) rotate(17)"/>
+            <path d="M20-17L34-10L60-9Q69-11 70-3L30-1L14-5Z"/>
+            <path class="kit" d="M28-17L19-5L9-10Q9-24 21-21Z"/>
+          </g>
+          <g data-pose="radish" display="none">
+            <use href="#bb-bootlegs"/>
+            <g transform="translate(19 -87) rotate(35)">
+              <use href="#bb-jersey"/>
+              <use href="#bb-head" y="-15" transform="rotate(22) scale(-1 1)"/>
+            </g>
+            <path d="M15-80L44-69L36-42Q30-36 26-41L29-49L32-63L11-67Z"/>
+            <path class="kit" d="M20-83L27-79L20-65L8-69Q4-81 20-83Z"/>
+          </g>
+          <g data-pose="collect" display="none" transform="scale(-1 1)">
+            <use href="#bb-bootlegs"/>
+            <g transform="translate(3 -90) rotate(4)">
+              <use href="#bb-jersey"/>
+              <use href="#bb-head" y="-15" transform="rotate(17)"/>
+            </g>
+            <path d="M-6-84L-14-80L-20-58L-9-46Q-6-40 0-43L-2-50L-10-61Z"/>
+            <path class="kit" d="M-17-73L-4-69L2-83Q-6-94-14-85Z"/>
+          </g>
+        </g>
+        <g id="bb-cloud" display="none" fill="color-mix(in srgb,var(--green) 32%,var(--background))" stroke="var(--green)" stroke-width="2">
+          <path d="M-20-49 Q-41-59-43-75 C-44-95-71-101-78-79 C-110-80-113-49-97-44 C-111-17-79-7-70-23 Q-41-15-44-39Z"/>
+          <circle cx="-35" cy="-66" r="4"/><circle cx="-29" cy="-37" r="3"/>
+          <g transform="translate(-68 -51) rotate(28)">
+            <path fill="var(--green)" d="M0-6C-27-24-6-27-3-13Q-5-31 2-28Q10-27 3-12C15-26 18-11 0-6Z"/>
+            <path fill="var(--background)" stroke="var(--ink)" d="M-11 0Q-11-12 0-10Q13-10 10 2Q7 14 1 20Q1 13-5 10Q-10 5-11 0Z"/>
+          </g>
+        </g>
+        <g id="bb-pickup" display="none" transform="translate(48 -51)">
+          <circle r="24" fill="var(--background)" stroke="var(--rule)" stroke-width="3"/>
+          <circle r="24" fill="none" stroke="var(--orange)" stroke-dasharray="95 160" stroke-width="3" transform="rotate(-90)"/>
+          <text fill="var(--foreground)" font-size="16" text-anchor="middle" y="5">১০×</text>
+          <path d="M-20 20L20-20" stroke="var(--ball)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </g>
+      <path class="motion" id="bb-route" stroke-dasharray="4 7" stroke-width="1.8" opacity=".68"/>
+      <g id="bb-contact">
+        <path id="bb-burst" transform="scale(.75)" fill="var(--yellow)" stroke="var(--orange)" stroke-linejoin="round" d="M-20-25L0-17L10-32L14-13L35-17L22-2L35 8L15 10L18 29L3 17L-14 27L-10 12L-31 8L-17-3L-34-13L-13-12Z"/>
+        <g class="motion" stroke-width="2.5">
+          <path d="M-40-7H-14 M-26 0H-15 M-33 6H-16"/>
+        </g>
+        <circle r="10.5" fill="var(--ball)" stroke="color-mix(in srgb,var(--ball) 75%,var(--ink))" stroke-width="1.5"/>
+        <path d="M-7-3Q-6-7 0-7" stroke="var(--background)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+  </svg>
+  <div class="viz-controls" role="group" aria-label="টার্গেট কী করছে">
+    <button type="button" class="btn" data-action="jump" aria-pressed="true">লাফ</button>
+    <button type="button" class="btn" data-action="prone" aria-pressed="false">শুয়ে পড়া</button>
+    <button type="button" class="btn" data-action="radish" aria-pressed="false">মূলা</button>
+    <button type="button" class="btn" data-action="collect" aria-pressed="false">পাওয়ার তোলা</button>
+  </div>
+  <div class="viz-row" aria-live="polite">
+    <span class="result"></span>
+    <span class="viz-badge tabular-nums"></span>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('bb-shot-lab');
+  const get=sel=>root.querySelector(sel), svg=get('.bb-court');
+  const attr=(s,k,v)=>get(s).setAttribute(k,String(v));
+  const poses=['jump','prone','radish','collect'];
+  let height,action,raf;
+  function update(animate=false){
+    cancelAnimationFrame(raf);
+    const w=svg.getBoundingClientRect().width||500;
+    const scale=Math.max(.69,Math.min(1.24,w/436));
+    const width=w/scale, center=width/2, x=width-87;
+    const high=height==='high', down=action==='prone', block=action==='radish', collect=action==='collect';
+    const hit=collect || (down&&!high) || (action==='jump'&&high);
+    const sx=high?146:126, sy=high?91:140;
+    const end=block?x-102:(hit?x-(down?70:(collect?high?19:28:36)):x+57);
+    const ey=high?101:162;
+    const curve=high?26:8;
+    svg.setAttribute('viewBox','0 0 '+w+' '+(211*scale));
+    svg.setAttribute('height',211*scale);
+    attr('#bb-world','transform','scale('+scale+')');
+    attr('#bb-floor','d','M0 155H'+width+'V211H0Z');
+    attr('#bb-court-lines','d','M0 155H'+width+' M0 203H'+width+' M'+center+' 155V211 M12 155L0 190 M'+(width-12)+' 155L'+width+' 190');
+    attr('#bb-center','transform','translate('+center+' 181)');
+    attr('#bb-right','transform','translate('+x+' 183)');
+    attr('#bb-throw-arm','transform',high?'rotate(0)':'rotate(53 12 -82)');
+    root.querySelectorAll('[data-pose]').forEach(el=>el.setAttribute('display',el.dataset.pose===action?'inline':'none'));
+    attr('#bb-cloud','display',block?'inline':'none');
+    attr('#bb-pickup','display',collect?'inline':'none');
+    attr('#bb-burst','display',hit?'inline':'none');
+    attr('#bb-route','d','M'+sx+' '+sy+' Q'+((sx+end)/2)+' '+((sy+ey)/2-curve)+' '+end+' '+ey);
+    root.querySelectorAll('[data-height]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.height===height));
+    root.querySelectorAll('[data-action]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.action===action));
+    const message=block?'মূলার গ্যাসে বল আটকাল':collect?'হিট লেগেছে, ১০× তোলা বাতিল':hit?(down?'মাথায় বল লেগেছে':'পায়ে বল লেগেছে'):(down?'বল ওপর দিয়ে গেছে':'বল পায়ের নিচ দিয়ে গেছে');
+    get('.result').textContent=message;
+    get('.viz-badge').textContent=hit?'থ্রোয়ার +৫':'থ্রোয়ার +০';
+    svg.setAttribute('aria-label',(high?'উঁচু':'নিচু')+' থ্রো। '+message);
+    const start=performance.now();
+    const move=animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function frame(now){
+      const t=move?Math.min(1,Math.max(0,(now-start)/420)):1;
+      const bx=sx+(end-sx)*t, by=sy+(ey-sy)*t-2*curve*t*(1-t);
+      attr('#bb-contact','transform','translate('+bx+' '+by+')');
+      attr('#bb-burst','opacity',t===1?1:0);
+      if(t<1)raf=requestAnimationFrame(frame);
+    }
+    frame(start);
+  }
+  function restore(saved){
+    const state=saved?.modelContent;
+    height=state?.height==='high'?'high':'low';
+    action=poses.includes(state?.action)?state.action:'jump';
+    update();
+  }
+  root.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+    height=btn.dataset.height||height;
+    action=btn.dataset.action||action;
+    update(true);
+    window.openai?.setWidgetState?.({modelContent:{height,action},privateContent:null}).catch(()=>{});
+  }));
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{
+    const globals=event.detail?.globals;
+    if(globals&&'widgetState' in globals)restore(globals.widgetState);
+  });
+  new ResizeObserver(()=>update()).observe(svg);
+})();
+</script>
